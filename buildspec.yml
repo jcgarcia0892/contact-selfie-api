@@ -1,0 +1,29 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22.20.0
+    commands:
+      - echo Instalando dependencias...
+      - npm install
+  #pre_build:
+  #  commands:
+  #    - echo Ejecutando tests...
+  #    - npm test
+  build:
+    commands:
+      - echo Compilando NestJS...
+      - npm run build
+  #post_build:
+  #  commands:
+  #    - echo Limpiando node_modules de desarrollo...
+  #    - npm prune --production
+
+artifacts:
+  files:
+    - 'dist/**/*'
+    - 'package.json'
+    - 'package-lock.json'
+    - 'appspec.yml'
+    - 'scripts/**/*' # Scripts de apoyo para el despliegue
